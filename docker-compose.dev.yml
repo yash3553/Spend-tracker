@@ -1,0 +1,30 @@
+# Development override — run with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+version: '3.9'
+
+services:
+  backend:
+    build:
+      target: builder
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: npx nodemon server.js
+
+  frontend:
+    build:
+      target: builder
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+    command: npm start
+
+  mongodb:
+    ports:
+      - "27017:27017"
